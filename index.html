@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Pro-Gaming Alpha</title>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<style>
+:root{
+--primary:#00ffff;
+--rgb-color:#00ffff;
+}
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#050505;
+color:#eaffff;
+transition:.4s;
+overflow-x:hidden;
+}
+
+/* PARTICLES */
+canvas#particles{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* NAV */
+nav{
+position:fixed;
+width:100%;
+top:0;
+background:#000c;
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:center;
+gap:25px;
+padding:15px;
+border-bottom:1px solid #00ffff33;
+z-index:1000;
+}
+nav a{
+color:var(--primary);
+text-decoration:none;
+font-weight:bold;
+font-size:.85rem;
+}
+
+/* HEADER */
+header{
+padding:140px 20px 20px;
+text-align:center;
+font-size:3rem;
+color:var(--primary);
+text-shadow:0 0 20px #00ffff88;
+}
+
+/* MODEL */
+.showcase{
+height:600px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+model-viewer{
+width:100%;
+height:500px;
+filter:drop-shadow(0 0 25px var(--rgb-color));
+}
+
+/* RGB PANEL */
+.rgb-panel{
+display:flex;
+gap:12px;
+margin-top:15px;
+padding:15px 25px;
+background:#ffffff0d;
+border-radius:50px;
+border:1px solid #00ffff33;
+}
+.color-btn{
+width:26px;
+height:26px;
+border-radius:50%;
+cursor:pointer;
+border:2px solid white;
+transition:.3s;
+}
+.color-btn:hover{transform:scale(1.3);}
+
+/* SECTIONS */
+section{
+padding:80px 20px;
+text-align:center;
+max-width:1100px;
+margin:auto;
+}
+h2{color:var(--primary);}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#0a0a0a;
+border:1px solid #00ffff33;
+border-radius:18px;
+padding:25px;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px var(--rgb-color);
+}
+.price{color:#00ffaa;font-weight:bold;font-size:1.2rem;}
+
+table{
+margin:auto;
+border-collapse:collapse;
+width:100%;
+background:#0005;
+}
+td,th{
+border:1px solid #00ffff33;
+padding:15px;
+}
+th{background:#00ffff22}
+
+.btn{
+padding:15px 30px;
+border:none;
+background:linear-gradient(45deg,var(--primary),#0099ff);
+color:#000;
+font-weight:bold;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px var(--primary);
+}
+
+.led-effect{
+position:relative;
+overflow:hidden;
+}
+.led-effect::after{
+content:"";
+position:absolute;
+inset:0;
+border-radius:inherit;
+box-shadow:
+0 0 10px var(--rgb-color),
+0 0 25px var(--rgb-color),
+inset 0 0 15px var(--rgb-color);
+opacity:0;
+transition:.35s;
+pointer-events:none;
+}
+.led-effect:hover::after{
+opacity:1;
+}
+
+.light{background:#f5f5f5;color:#111;}
+.light .card{background:#fff;}
+.light nav{background:#fff;}
+
+footer{
+padding:40px;
+text-align:center;
+background:#000;
+color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#componentes">Componentes</a>
+<a href="#comparador">Comparador</a>
+<a href="#fps">FPS</a>
+<a href="#galeria">Galería</a>
+<a href="#precio">Precio</a>
+<button class="btn led-effect" style="padding:8px 15px;font-size:11px" onclick="modo()" id="btnModo">MODO CLARO</button>
+</nav>
+
+<header id="inicio">SISTEMA PRO-GAMING ALPHA</header>
+
+<section class="showcase">
+
+<model-viewer
+class="led-effect"
+id="torre"
+src="models/custom_gaming_pcc-v1.glb"
+camera-controls
+shadow-intensity="1"
+exposure="1"
+>
+</model-viewer>
+
+<div class="rgb-panel led-effect">
+<div class="color-btn" style="background:#00ffff" onclick="changeRGB('#00ffff')"></div>
+<div class="color-btn" style="background:#ff0055" onclick="changeRGB('#ff0055')"></div>
+<div class="color-btn" style="background:#00ff44" onclick="changeRGB('#00ff44')"></div>
+<div class="color-btn" style="background:#ffaa00" onclick="changeRGB('#ffaa00')"></div>
+<div class="color-btn" style="background:#7a00ff" onclick="changeRGB('#7a00ff')"></div>
+<div class="color-btn" style="background:#ffffff" onclick="changeRGB('#ffffff')"></div>
+<input type="color" onchange="changeRGB(this.value)">
+<button class="btn led-effect" style="padding:6px 12px;font-size:11px" onclick="rgbCycle()">RGB</button>
+</div>
+</section>
+
+
+
+
+<section id="componentes">
+<h2>Componentes</h2>
+<div class="grid">
+<div class="card led-effect"><h3>CPU</h3>Ryzen 7 9800X3D<div class="price">799</div></div>
+<div class="card led-effect"><h3>GPU</h3>RTX 5090<div class="price">2499</div></div>
+<div class="card led-effect"><h3>RAM</h3>64GB DDR5<div class="price">450</div></div>
+<div class="card led-effect"><h3>Placa</h3>X870E<div class="price">999</div></div>
+<div class="card led-effect"><h3>Fuente</h3>1600W<div class="price">600</div></div>
+<div class="card led-effect"><h3>Refrigeración</h3>RL 360<div class="price">300</div></div>
+</div>
+</section>
+
+<section id="comparador">
+<h2>Comparador PCs</h2>
+<table class="led-effect">
+<tr><th>PC</th><th>FPS</th><th>Ranking</th></tr>
+<tr><td>Alpha</td><td>500+</td><td>🥇</td></tr>
+<tr><td>Gaming Pro X</td><td>300</td><td>🥈</td></tr>
+<tr><td>Standard Gamer</td><td>180</td><td>🥉</td></tr>
+</table>
+</section>
+
+<section id="fps">
+<h2>FPS Juegos</h2>
+<table class="led-effect">
+<tr><th>Juego</th><th>FPS</th></tr>
+<tr><td>Valorant</td><td>800</td></tr>
+<tr><td>Fortnite</td><td>520</td></tr>
+<tr><td>Warzone</td><td>340</td></tr>
+<tr><td>Cyberpunk</td><td>210</td></tr>
+</table>
+</section>
+
+<section id="galeria">
+<h2>Galería</h2>
+<div class="grid">
+<img class="led-effect" src="images\43858.png" style="width:100%;border-radius:15px;">
+<img class="led-effect" src="images\7800x3d.width-540.format-webp.webp" style="width:100%;border-radius:15px;">
+<img class="led-effect" src="images\summary.png" style="width:100%;border-radius:15px;">
+</div>
+</section>
+
+<section id="precio">
+<h2>Precio Total</h2>
+<h1 id="total">0 €</h1>
+<button class="btn led-effect" onclick="calcular()">Calcular Precio</button>
+</section>
+
+<section>
+    <h2>Asistente IA de Configuración</h2>
+    <div class="card led-effect" style="max-width:750px;margin:auto">
+        <p>¿Qué perfil de usuario eres?</p>
+        <select id="gameSelect" style="padding:12px; width:90%; border-radius:8px; background:#111; color:white; border:1px solid var(--primary); font-size:1rem;">
+            <optgroup label="E-Sports (Máximos FPS)">
+                <option value="valorant">Valorant / CS2</option>
+                <option value="fortnite">Fortnite</option>
+                <option value="lol">League of Legends</option>
+            </optgroup>
+            <optgroup label="Triple A (Gráficos Ultra)">
+                <option value="cyberpunk">Cyberpunk 2077</option>
+                <option value="warzone">Warzone / CoD</option>
+                <option value="rdr2">Red Dead Redemption 2</option>
+            </optgroup>
+            <optgroup label="Simulación / Profesional">
+                <option value="mfs">Flight Simulator</option>
+                <option value="edit">Edición Video / Render 3D</option>
+            </optgroup>
+        </select>
+        <br><br>
+        <button class="btn led-effect" onclick="iaConfig()">OPTIMIZAR CON IA</button>
+
+        <div id="iaResultContainer" style="margin-top:30px; display:none; text-align:left; border-top:1px solid #333; padding-top:20px;">
+            <h3 id="iaResultTitle" style="color:var(--primary); margin-bottom:15px;"></h3>
+            <div id="iaSpecs" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px; font-size:0.9rem;">
+                </div>
+        </div>
+    </div>
+</section>
+
+<!-- AIM TRAINER PRO -->
+<section id="aim-trainer">
+    <h2>Aim Trainer Pro <span style="font-size: 0.8rem; color: #555;">v2.0</span></h2>
+    <div class="card led-effect" style="max-width:850px; margin:auto; padding: 10px; background: #000;">
+        
+        <div style="display: flex; justify-content: space-between; padding: 15px; background: #0a0a0a; border-radius: 10px 10px 0 0; border-bottom: 2px solid #222;">
+            <div id="aimStats" style="font-family: 'Courier New', monospace; color: var(--primary); font-weight: bold;">
+                SCORE: 000 | ACC: 100%
+            </div>
+            <div id="aimTimer" style="color: #ff0055; font-weight: bold;">TIME: 20s</div>
+        </div>
+
+        <canvas id="aimCanvas" width="800" height="450" style="background-image: radial-gradient(circle, #111 1px, transparent 1px); background-size: 20px 20px; cursor: crosshair; display: block;"></canvas>
+        
+        <div style="padding: 15px;">
+            <button class="btn led-effect" onclick="startTrainer()" id="btnStartAim">START SESSION</button>
+        </div>
+    </div>
+</section>
+
+<footerAIM TRAINER SCRIPT>
+<script>
+/* --- AIM TRAINER PRO V2 --- */
+const canvas = document.getElementById("aimCanvas");
+const ctxAim = canvas.getContext("2d");
+let targets = [];
+let score = 0;
+let shots = 0;
+let playing = false;
+let timeLeft = 20;
+
+// Configuración de los objetivos
+function spawnTarget() {
+    targets.push({
+        x: Math.random() * (canvas.width - 40) + 20,
+        y: Math.random() * (canvas.height - 40) + 20,
+        r: 18,
+        color: "var(--primary)",
+        life: 1.0 // Para efectos de aparición
+    });
+}
+
+canvas.addEventListener("mousedown", e => {
+    if (!playing) return;
+    shots++;
+    sonido();
+
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let hit = false;
+
+    targets.forEach((t, i) => {
+        const dist = Math.hypot(mx - t.x, my - t.y);
+        if (dist < t.r) {
+            targets.splice(i, 1);
+            score += 10;
+            hit = true;
+            spawnTarget();
+        }
+    });
+});
+
+function drawAim() {
+    ctxAim.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Dibujar rejilla de fondo sutil
+    ctxAim.strokeStyle = "#111";
+    ctxAim.lineWidth = 1;
+
+    targets.forEach(t => {
+        // Efecto de brillo exterior
+        ctxAim.shadowBlur = 15;
+        ctxAim.shadowColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
+        
+        // Círculo exterior (Borde)
+        ctxAim.beginPath();
+        ctxAim.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+        ctxAim.strokeStyle = "white";
+        ctxAim.lineWidth = 2;
+        ctxAim.stroke();
+
+        // Círculo interior (Relleno)
+        ctxAim.beginPath();
+        ctxAim.arc(t.x, t.y, t.r - 4, 0, Math.PI * 2);
+        ctxAim.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary');
+        ctxAim.fill();
+        
+        ctxAim.shadowBlur = 0; // Reset para el resto
+    });
+
+    if (playing) requestAnimationFrame(drawAim);
+}
+
+window.startTrainer = function() {
+    if(playing) return;
+    score = 0;
+    shots = 0;
+    timeLeft = 20;
+    targets = [];
+    playing = true;
+    document.getElementById("btnStartAim").style.display = "none";
+    
+    for (let i = 0; i < 3; i++) spawnTarget();
+    
+    drawAim();
+
+    const gameInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("aimTimer").textContent = `TIME: ${timeLeft}s`;
+        
+        const acc = shots ? Math.floor((score / 10 / shots) * 100) : 100;
+        document.getElementById("aimStats").textContent = `SCORE: ${score} | ACC: ${acc}%`;
+
+        if (timeLeft <= 0) {
+            clearInterval(gameInterval);
+            playing = false;
+            document.getElementById("btnStartAim").style.display = "inline-block";
+            document.getElementById("btnStartAim").textContent = "RETRY TRAINING";
+            alert(`ENTRENAMIENTO FINALIZADO\nScore: ${score}\nAccuracy: ${acc}%`);
+        }
+    }, 1000);
+}
+</script>
+
+<!-- SIMULADOR PRO BENCHMARK -->
+<section id="simulador">
+<h2>Simulador de Rendimiento</h2>
+
+<div class="card led-effect" style="max-width:700px;margin:auto">
+
+<label>Resolución</label><br>
+<select id="res">
+    <option value="1">1080p</option>   <option value="1.5">1440p</option> 
+    <option value="2.5">4K</option>    </select>
+
+<br><br>
+
+<label>Calidad Gráfica</label><br>
+<select id="calidad">
+    <option value="2.5">Ultra</option> <option value="1.8">Alta</option>
+    <option value="1.2">Media</option>
+    <option value="0.8">Baja</option>  </select>
+
+<br><br>
+
+<label><input type="checkbox" id="rt"> RayTracing</label>
+
+<br><br>
+
+<button class="btn led-effect" onclick="benchmark()">Iniciar Benchmark</button>
+
+<h2 id="fpsResult">FPS: 0</h2>
+<h3 id="temp">Temp: 0°C</h3>
+<h3 id="consumo">Consumo: 0W</h3>
+
+<div style="margin-top:20px">
+CPU
+<div style="background:#000;height:20px;border-radius:20px;overflow:hidden">
+<div id="cpuBar" style="height:100%;width:0%;background:var(--primary);transition:1s"></div>
+</div>
+
+GPU
+<div style="background:#000;height:20px;border-radius:20px;overflow:hidden">
+<div id="gpuBar" style="height:100%;width:0%;background:var(--primary);transition:1s"></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<script>
+function benchmark(){
+    sonido();
+
+    // Base de potencia (Simulando un PC de gama muy alta)
+    let baseFPS = 800; 
+
+    // OBTENER VALORES
+    const resScale = Number(document.getElementById("res").value);
+    const calidadScale = Number(document.getElementById("calidad").value);
+    
+    // RayTracing: Si está activo, los FPS caen un 50% (multiplica por 0.5)
+    const rtMult = document.getElementById("rt").checked ? 0.5 : 1;
+
+    // LA NUEVA FÓRMULA:
+    // Dividimos la base por la carga. A mayor resolución/calidad, menor el resultado.
+    let finalFPS = Math.floor((baseFPS / (resScale * calidadScale)) * rtMult);
+
+    // Animación de los números
+    let fps = 0;
+    const fpsDisplay = document.getElementById("fpsResult");
+    const anim = setInterval(()=>{
+        fps += Math.ceil(finalFPS/20);
+        if(fps >= finalFPS){
+            fpsDisplay.textContent = "FPS: " + finalFPS;
+            clearInterval(anim);
+        } else {
+            fpsDisplay.textContent = "FPS: " + fps;
+        }
+    }, 30);
+
+    // Cálculo de barras de carga (Uso de componentes)
+    // En Ultra/4K la GPU trabaja al 100%, en Bajo la CPU trabaja más relajada
+    const gpuLoad = Math.min(100, Math.floor((resScale * calidadScale) * 15)); 
+    const cpuLoad = Math.min(100, Math.floor(finalFPS / 7));
+    
+    const temp = Math.floor(40 + (gpuLoad * 0.4));
+    const consumo = Math.floor(150 + (gpuLoad * 4.5));
+
+    document.getElementById("cpuBar").style.width = cpuLoad + "%";
+    document.getElementById("gpuBar").style.width = gpuLoad + "%";
+    document.getElementById("temp").textContent = "Temp: " + temp + "°C";
+    document.getElementById("consumo").textContent = "Consumo: " + consumo + "W";
+}
+</script>
+
+
+
+<script>
+let rgbInterval = null; // Variable para controlar el bucle RGB
+
+function rgbCycle() {
+    sonido();
+    
+    // Si ya está funcionando, lo paramos al volver a pulsar
+    if (rgbInterval) {
+        clearInterval(rgbInterval);
+        rgbInterval = null;
+        return;
+    }
+
+    let hue = 0;
+    rgbInterval = setInterval(() => {
+        hue = (hue + 2) % 360; // Aumenta el tono
+        const color = `hsl(${hue}, 100%, 50%)`;
+        
+        // Aplicar a CSS
+        document.documentElement.style.setProperty("--rgb-color", color);
+        document.documentElement.style.setProperty("--primary", color);
+
+        // Aplicar al modelo 3D si existe
+        const model = document.querySelector("#torre");
+        if (model && model.model) {
+            // Convertimos HSL a RGB simple para el modelo
+            const rgb = hslToRgb(hue / 360, 1, 0.5);
+            model.model.materials.forEach(mat => {
+                mat.setEmissiveFactor([rgb[0]/255, rgb[1]/255, rgb[2]/255]);
+            });
+        }
+    }, 50); // Velocidad del efecto (50ms)
+}
+
+// Función auxiliar para que el modelo 3D entienda el color arcoíris
+function hslToRgb(h, s, l) {
+    let r, g, b;
+    if (s == 0) {
+        r = g = b = l;
+    } else {
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+    }
+    return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+}
+
+function hue2rgb(p, q, t) {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1/6) return p + (q - p) * 6 * t;
+    if (t < 1/2) return q;
+    if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+    return p;
+}
+
+function changeRGB(color){
+    // Si elegimos un color manual, paramos el arcoíris
+    if(rgbInterval) { clearInterval(rgbInterval); rgbInterval = null; }
+    
+    document.documentElement.style.setProperty("--rgb-color",color);
+    document.documentElement.style.setProperty("--primary",color);
+
+    const model = document.querySelector("#torre");
+    if(model.model){
+        const rgb = hexToRgb(color);
+        model.model.materials.forEach(mat=>{
+            mat.setEmissiveFactor([rgb.r/255, rgb.g/255, rgb.b/255]);
+        });
+    }
+}
+
+function hexToRgb(hex){
+    // Corrección para hex de 7 caracteres (#ffffff)
+    const r = parseInt(hex.substring(1,3), 16);
+    const g = parseInt(hex.substring(3,5), 16);
+    const b = parseInt(hex.substring(5,7), 16);
+    return { r, g, b };
+}
+
+function sonido(){
+    new Audio("https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3").play().catch(()=>{});
+}
+
+function modo(){
+    const b=document.body;
+    const btn=document.getElementById("btnModo");
+    b.classList.toggle("light");
+    btn.textContent=b.classList.contains("light")?"MODO OSCURO":"MODO CLARO";
+    sonido();
+}
+
+function iaConfig() {
+    if(typeof sonido === "function") sonido();
+    const game = document.getElementById("gameSelect").value;
+    const container = document.getElementById("iaResultContainer");
+    const title = document.getElementById("iaResultTitle");
+    const specs = document.getElementById("iaSpecs");
+
+    const database = {
+        "valorant": { 
+            titulo: "Optimización Competitiva: Valorant", 
+            ajuste1: "Cualidad de Materiales: BAJO", 
+            ajuste2: "Renderizado de núcleos: ACTIVADO", 
+            ajuste3: "V-Sync: SIEMPRE DESACTIVADO", 
+            obs: "Usa el modo 'Baja latencia de NVIDIA Reflex' en On+Boost." 
+        },
+        "fortnite": { 
+            titulo: "Optimización Rendimiento: Fortnite", 
+            ajuste1: "Modo de Renderizado: RENDIMIENTO", 
+            ajuste2: "Distancia de visión: MEDIA/ALTA", 
+            ajuste3: "Texturas: BAJAS", 
+            obs: "Desactiva las texturas de alta resolución en los ajustes de Epic Games." 
+        },
+        "cyberpunk": { 
+            titulo: "Optimización Gráfica: Cyberpunk 2077", 
+            ajuste1: "DLSS/FSR: EQUILIBRADO o RENDIMIENTO", 
+            ajuste2: "Densidad de multitud: BAJA", 
+            ajuste3: "Reflejos de pantalla: DESACTIVADO", 
+            obs: "Si no tienes una RTX 40, desactiva el Path Tracing por completo." 
+        },
+        "warzone": { 
+            titulo: "Optimización FPS: Warzone / CoD", 
+            ajuste1: "Streaming de texturas: DESACTIVADO", 
+            ajuste2: "Caché de focos: ULTRA (para evitar tirones)", 
+            ajuste3: "Antialiasing: SMAA T2X (Bajo)", 
+            obs: "Pon el límite de memoria de video (VRAM Scale) al 80%." 
+        },
+        "rdr2": { 
+            titulo: "Optimización Visual: Red Dead 2", 
+            ajuste1: "Calidad del agua: MEDIA (consume mucho)", 
+            ajuste2: "Iluminación volumétrica: BAJA", 
+            ajuste3: "API Gráfica: VULKAN", 
+            obs: "Usa TAA en nivel Medio para evitar que la imagen se vea borrosa." 
+        },
+        "mfs": { 
+            titulo: "Optimización Simulación: Flight Simulator", 
+            ajuste1: "Nivel de detalle del terreno: 100 (No más)", 
+            ajuste2: "Tráfico de vehículos: 10% al 20%", 
+            ajuste3: "Fotogrametría: ACTIVADO", 
+            obs: "Este juego depende totalmente de la CPU, cierra Chrome antes de jugar." 
+        },
+        "edit": { 
+            titulo: "Optimización de Sistema para Edición", 
+            ajuste1: "Previsualización: 1/4 o 1/2 de resolución", 
+            ajuste2: "Caché de medios: Disco SSD dedicado", 
+            ajuste3: "Aceleración por hardware: ACTIVADA", 
+            obs: "Asegúrate de tener los drivers 'Studio' de NVIDIA, no los de 'Game Ready'." 
+        },
+        "lol": { 
+            titulo: "Optimización: League of Legends", 
+            ajuste1: "Sombras: DESACTIVADO", 
+            ajuste2: "Antialiasing: DESACTIVADO", 
+            ajuste3: "Personajes: MEDIO/ALTO", 
+            obs: "Si tienes tirones, limita los FPS a la tasa de refresco de tu monitor." 
+        }
+    };
+
+    const config = database[game];
+    container.style.display = "block";
+    title.innerHTML = "🤖 Aplicando ajustes de optimización...";
+    specs.innerHTML = "";
+
+    setTimeout(() => {
+        title.innerHTML = config.titulo;
+        specs.innerHTML = `
+            <div style="background:#111; padding:15px; border-radius:8px; border-left:4px solid var(--primary)"><strong>Ajuste Clave 1:</strong><br>${config.ajuste1}</div>
+            <div style="background:#111; padding:15px; border-radius:8px; border-left:4px solid var(--primary)"><strong>Ajuste Clave 2:</strong><br>${config.ajuste2}</div>
+            <div style="background:#111; padding:15px; border-radius:8px; border-left:4px solid var(--primary)"><strong>Ajuste Clave 3:</strong><br>${config.ajuste3}</div>
+            <div style="background:#111; padding:15px; border-radius:8px; border-left:4px solid #ffaa00"><strong>Consejo Pro:</strong><br>${config.obs}</div>
+        `;
+    }, 600);
+}
+/* PARTICLES */
+const c=document.getElementById("particles");
+const ctx=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+let p=[];
+for(let i=0;i<120;i++)
+    p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2});
+
+function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    // Usamos getPropertyValue para que las partículas sigan el color actual
+    ctx.fillStyle=document.body.classList.contains("light")?"#0099ff":getComputedStyle(document.documentElement).getPropertyValue('--rgb-color');
+    p.forEach(d=>{
+        ctx.beginPath();
+        ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+        ctx.fill();
+        d.y+=0.3;
+        if(d.y>c.height)d.y=0;
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+function calcular() {
+    // Sonido al pulsar
+    if(typeof sonido === "function") sonido();
+
+    let total = 0;
+    // Buscamos todos los números dentro de las tarjetas de componentes
+    const elementosPrecio = document.querySelectorAll(".price");
+
+    elementosPrecio.forEach(elemento => {
+        // Limpiamos el texto por si hay espacios y lo sumamos
+        let valor = parseFloat(elemento.textContent.replace(/[^0-9.]/g, ''));
+        if (!isNaN(valor)) {
+            total += valor;
+        }
+    });
+
+    // Mostramos el total con el símbolo de Euro
+    const contenedorTotal = document.getElementById("total");
+    if (contenedorTotal) {
+        contenedorTotal.textContent = total.toLocaleString() + " €";
+        
+        // Efecto visual: Brillo temporal al calcular
+        contenedorTotal.style.textShadow = "0 0 30px var(--primary)";
+        setTimeout(() => {
+            contenedorTotal.style.textShadow = "0 0 10px var(--primary)";
+        }, 500);
+    }
+}
+</script>
+</body>
+</html>
